@@ -16,7 +16,7 @@ REF="${1:-$(git -C "$ROOT" rev-parse HEAD)}"
 SHADCN=(npx -y shadcn@4.23.0)
 VERIFY="${VERIFY_DIR:-$ROOT/verify/e2e}"
 WORK="$(mktemp -d "${TMPDIR:-/tmp}/ui-base-e2e.XXXXXX")"
-ROUTES="/,/?open=dialog,/?open=dropdown,/?open=select,/?open=popover,/?open=tooltip,/?open=sheet,/?open=command,/?open=hover-card"
+ROUTES="/,/?open=dialog,/?open=dropdown,/?open=select,/?open=popover,/?open=tooltip,/?open=sheet,/?open=command,/?open=hover-card,/?open=alert-dialog,/?open=sidebar"
 export UI_ROUTES="$ROUTES" CI=1
 
 # The brand an app sets in its own CSS file for the update-path check.
