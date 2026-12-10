@@ -13,7 +13,10 @@ import { Separator } from "@/components/ui/separator"
 // control. A FieldLabel that wraps a whole Field becomes a choice card (bg-card, border-input; checked: border-primary/40
 // and bg-muted, like a Questionnaire choice). The control inside keeps the app-wide focus outline, so the card draws
 // none. FieldSeparator draws its lines on both sides of the text instead of painting a background behind it, so it
-// works on any surface.
+// works on any surface. A Field inside a FieldLabel drops role="group": a group inside a label hides the label's text
+// from axe's name check (button-name on the control), and the label already names the control.
+const FieldLabelContext = React.createContext(false)
+
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
     <fieldset
@@ -81,9 +84,10 @@ function Field({
   orientation = "vertical",
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
+  const inLabel = React.useContext(FieldLabelContext)
   return (
     <div
-      role="group"
+      role={inLabel ? undefined : "group"}
       data-slot="field"
       data-orientation={orientation}
       className={cn(fieldVariants({ orientation }), className)}
@@ -110,15 +114,17 @@ function FieldLabel({
   ...props
 }: React.ComponentProps<typeof Label>) {
   return (
-    <Label
-      data-slot="field-label"
-      className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",
-        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-input has-[>[data-slot=field]]:bg-card has-[>[data-slot=field]]:transition-colors has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-accent has-[>[data-slot=field]]:has-data-checked:border-primary/40 has-[>[data-slot=field]]:has-data-checked:bg-muted *:data-[slot=field]:p-3",
-        className
-      )}
-      {...props}
-    />
+    <FieldLabelContext.Provider value={true}>
+      <Label
+        data-slot="field-label"
+        className={cn(
+          "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",
+          "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-input has-[>[data-slot=field]]:bg-card has-[>[data-slot=field]]:transition-colors has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-accent has-[>[data-slot=field]]:has-data-checked:border-primary/40 has-[>[data-slot=field]]:has-data-checked:bg-muted *:data-[slot=field]:p-3",
+          className
+        )}
+        {...props}
+      />
+    </FieldLabelContext.Provider>
   )
 }
 
