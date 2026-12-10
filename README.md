@@ -1,6 +1,6 @@
 # ui-base
 
-The shared UI base for every new app, Next.js or Vite: a token file, an app CSS starter, 36 restyled shadcn/ui components (Radix base, Tailwind v4, including the chat and agent components), an icon seam, a token check, a design system guide and a Playwright regression suite. It's a public shadcn [GitHub registry](https://ui.shadcn.com/docs/registry/github): `registry.json` at the root lists every item, and the sources live in `registry/`. Inhouse is the reference app.
+The shared UI base for every new app, Next.js or Vite: a token file, an app CSS starter, 43 restyled shadcn/ui components (Radix base, Tailwind v4, including the chat and agent components, the sidebar and form fields), an icon seam, a token check, a design system guide and a Playwright regression suite. It's a public shadcn [GitHub registry](https://ui.shadcn.com/docs/registry/github): `registry.json` at the root lists every item, and the sources live in `registry/`. Inhouse is the reference app.
 
 ## Install
 
@@ -63,7 +63,7 @@ The app CSS starter is frozen: a release never changes it, since every app owns 
 | `tokens`, `tokens-next` | | `ui-base.css` alone, at `src/ui-base.css` or `app/ui-base.css` |
 | `utils` | | `lib/utils.ts`: `cn()` with tailwind-merge taught the token scales. It imports `lib/merge-config.ts`, which only `base` and `base-next` install |
 | `icon` | | `components/ui/icon.tsx`, the icon seam (lucide-react), and `components/ui/icon-names.ts` |
-| `attachment` `avatar` `badge` `bubble` `button` `card` `checkbox` `code-block` `collapsible` `command` `dialog` `dropdown-menu` `hover-card` `input` `input-group` `item` `label` `marker` `message` `message-scroller` `popover` `progress` `questionnaire` `scroll-area` `select` `separator` `sheet` `skeleton` `spinner` `switch` `tabs` `textarea` `toggle` `toggle-group` `tooltip` `trace` | | One component each, in `components/ui/` |
+| `alert` `alert-dialog` `attachment` `avatar` `badge` `bubble` `button` `card` `checkbox` `code-block` `collapsible` `command` `dialog` `dropdown-menu` `empty` `field` `hover-card` `input` `input-group` `item` `kbd` `label` `marker` `message` `message-scroller` `popover` `progress` `questionnaire` `scroll-area` `select` `separator` `sheet` `sidebar` `skeleton` `spinner` `switch` `table` `tabs` `textarea` `toggle` `toggle-group` `tooltip` `trace` | | One component each, in `components/ui/` |
 | `token-check` | | `scripts/check-tokens.mjs`: color literals, unknown token overrides and `cn` package imports in `components/ui/` (create `scripts/check-tokens.allow.json` yourself if you need it) |
 | `guide` | | `DESIGN_SYSTEM.md` |
 

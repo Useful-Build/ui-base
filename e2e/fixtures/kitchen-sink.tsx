@@ -1,9 +1,15 @@
 "use client"
 
 // Kitchen sink for the E2E: every ui-base component on one page. `?open=<name>` renders one pop-up open on its own
-// (dialog, dropdown, select, popover, tooltip, sheet, command, hover-card) so the regression suite can shoot it.
+// (dialog, dropdown, select, popover, tooltip, sheet, command, hover-card, alert-dialog) so the regression suite can
+// shoot it. `?open=sidebar` renders a full app layout on the Sidebar instead (inset, docked on desktop, a Sheet on phone).
 import * as React from "react"
 
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader,
+  AlertDialogMedia, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import {
   Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia,
   AttachmentTitle, AttachmentTrigger,
@@ -28,6 +34,10 @@ import {
   DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
   DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import {
+  Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet, FieldTitle,
+} from "@/components/ui/field"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card"
 import { Icon } from "@/components/ui/icon"
 import { Input } from "@/components/ui/input"
@@ -37,6 +47,7 @@ import {
 import {
   Item, ItemActions, ItemContent, ItemDescription, ItemFooter, ItemGroup, ItemHeader, ItemMedia, ItemSeparator, ItemTitle,
 } from "@/components/ui/item"
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { Label } from "@/components/ui/label"
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
 import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, MessageHeader } from "@/components/ui/message"
@@ -54,9 +65,17 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import {
+  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
+  SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton,
+  SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, useSidebar,
+} from "@/components/ui/sidebar"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
+import {
+  Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow,
+} from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { Toggle } from "@/components/ui/toggle"
@@ -66,7 +85,7 @@ import {
   Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle,
 } from "@/components/ui/trace"
 
-const OPEN_STATES = ["dialog", "dropdown", "select", "popover", "tooltip", "sheet", "command", "hover-card"] as const
+const OPEN_STATES = ["dialog", "dropdown", "select", "popover", "tooltip", "sheet", "command", "hover-card", "alert-dialog", "sidebar"] as const
 type OpenState = (typeof OPEN_STATES)[number]
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -161,7 +180,7 @@ function TooltipDemo({ open }: { open?: boolean }) {
   return (
     <Tooltip defaultOpen={open}>
       <TooltipTrigger asChild><Button variant="outline">Hover me</Button></TooltipTrigger>
-      <TooltipContent>Add to library</TooltipContent>
+      <TooltipContent>Add to library <Kbd>L</Kbd></TooltipContent>
     </Tooltip>
   )
 }
@@ -535,6 +554,320 @@ function ScrollAreaDemo() {
   )
 }
 
+function AlertDialogDemo({ open }: { open?: boolean }) {
+  return (
+    <AlertDialog defaultOpen={open}>
+      <AlertDialogTrigger asChild><Button variant="outline">Delete report</Button></AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogMedia><Icon name="close" /></AlertDialogMedia>
+          <AlertDialogTitle>Delete the weekly report?</AlertDialogTitle>
+          <AlertDialogDescription>It stops going out on Mondays. Past reports stay in the archive.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+
+function AlertDialogSmallDemo() {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild><Button variant="outline">Sign out</Button></AlertDialogTrigger>
+      <AlertDialogContent size="sm">
+        <AlertDialogHeader>
+          <AlertDialogTitle>Sign out?</AlertDialogTitle>
+          <AlertDialogDescription>You can sign back in at any time.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Stay</AlertDialogCancel>
+          <AlertDialogAction>Sign out</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+
+const ORDERS = [
+  { id: "1042", product: "Linen shirt", status: "Shipped", total: "$84.00" },
+  { id: "1043", product: "Canvas tote", status: "Packing", total: "$32.00" },
+  { id: "1044", product: "Wool socks", status: "Returned", total: "$18.00" },
+] as const
+
+function TableDemo() {
+  return (
+    <div className="w-full max-w-xl rounded-2xl border border-border bg-card p-2 shadow-card">
+      <Table>
+        <TableCaption>Orders from the last seven days.</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Product</TableHead>
+            <TableHead>Status</TableHead>
+            <TableHead className="text-right">Total</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {ORDERS.map((o, i) => (
+            <TableRow key={o.id} data-state={i === 1 ? "selected" : undefined}>
+              <TableCell className="font-medium">{o.product}</TableCell>
+              <TableCell><Badge variant={o.status === "Returned" ? "warning" : "secondary"}>{o.status}</Badge></TableCell>
+              <TableCell className="text-right tabular-nums">{o.total}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+        <TableFooter>
+          <TableRow>
+            <TableCell colSpan={2}>Total</TableCell>
+            <TableCell className="text-right tabular-nums">$134.00</TableCell>
+          </TableRow>
+        </TableFooter>
+      </Table>
+    </div>
+  )
+}
+
+function AlertDemo() {
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-3">
+      <Alert>
+        <Icon name="check" />
+        <AlertTitle>The weekly report went out</AlertTitle>
+        <AlertDescription>Sent to 4 people on Monday at 9:00.</AlertDescription>
+      </Alert>
+      <Alert variant="warning">
+        <Icon name="progress_activity" />
+        <AlertTitle>The ads account is slow to answer</AlertTitle>
+        <AlertDescription>Numbers from it may be a day old.</AlertDescription>
+        <AlertAction><Button size="sm" variant="outline">Retry</Button></AlertAction>
+      </Alert>
+      <Alert variant="destructive">
+        <Icon name="close" />
+        <AlertTitle>Couldn't reach the store</AlertTitle>
+        <AlertDescription>Check the connection in <a href="#settings">settings</a>, then try again.</AlertDescription>
+      </Alert>
+      <Alert>
+        <AlertTitle>No icon, title only</AlertTitle>
+      </Alert>
+    </div>
+  )
+}
+
+function FieldDemo() {
+  return (
+    <form className="w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-card" onSubmit={(e) => e.preventDefault()}>
+      <FieldGroup>
+        <FieldSet>
+          <FieldLegend>Weekly report</FieldLegend>
+          <FieldDescription>Who gets it and when.</FieldDescription>
+          <FieldGroup>
+            <Field>
+              <FieldLabel htmlFor="field-title">Title</FieldLabel>
+              <Input id="field-title" defaultValue="Spring launch" />
+              <FieldDescription>Shown at the top of every report.</FieldDescription>
+            </Field>
+            <Field data-invalid="true">
+              <FieldLabel htmlFor="field-to">Send to</FieldLabel>
+              <Input id="field-to" aria-invalid="true" aria-describedby="field-to-error" defaultValue="team@" />
+              <FieldError id="field-to-error" errors={[{ message: "Enter a full email address." }]} />
+            </Field>
+            <Field orientation="horizontal">
+              <Switch id="field-auto" defaultChecked />
+              <FieldLabel htmlFor="field-auto">Send automatically</FieldLabel>
+            </Field>
+          </FieldGroup>
+        </FieldSet>
+        <FieldSeparator>Or</FieldSeparator>
+        <FieldSet>
+          <FieldLegend variant="label">Format</FieldLegend>
+          <FieldGroup className="gap-3">
+            <FieldLabel htmlFor="field-pdf">
+              <Field orientation="horizontal">
+                <Checkbox id="field-pdf" defaultChecked />
+                <FieldContent>
+                  <FieldTitle>PDF</FieldTitle>
+                  <FieldDescription>One file, ready to print.</FieldDescription>
+                </FieldContent>
+              </Field>
+            </FieldLabel>
+            <FieldLabel htmlFor="field-email">
+              <Field orientation="horizontal">
+                <Checkbox id="field-email" />
+                <FieldContent>
+                  <FieldTitle>Email body</FieldTitle>
+                  <FieldDescription>Readable without opening a file.</FieldDescription>
+                </FieldContent>
+              </Field>
+            </FieldLabel>
+          </FieldGroup>
+        </FieldSet>
+        <FieldSeparator />
+        <Field orientation="horizontal">
+          <Button type="submit">Save</Button>
+          <Button variant="outline" type="button">Cancel</Button>
+        </Field>
+      </FieldGroup>
+    </form>
+  )
+}
+
+function EmptyDemo() {
+  return (
+    <div className="flex w-full flex-wrap gap-3">
+      <Empty className="max-w-sm border bg-card">
+        <EmptyHeader>
+          <EmptyMedia variant="icon"><Icon name="search" /></EmptyMedia>
+          <EmptyTitle>No reports yet</EmptyTitle>
+          <EmptyDescription>Reports you schedule show up here.</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button>Schedule a report</Button>
+        </EmptyContent>
+      </Empty>
+      <Empty className="max-w-sm">
+        <EmptyHeader>
+          <EmptyTitle>Nothing matches</EmptyTitle>
+          <EmptyDescription>Try another word, or <a href="#clear">clear the search</a>.</EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    </div>
+  )
+}
+
+function KbdDemo() {
+  return (
+    <>
+      <Kbd>⌘</Kbd>
+      <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+      <span className="text-sm text-foreground-3">Press <Kbd>Esc</Kbd> to close</span>
+    </>
+  )
+}
+
+const NAV = [
+  { name: "Inbox", icon: "search", badge: "12" },
+  { name: "Reports", icon: "content_copy" },
+  { name: "Done", icon: "check" },
+] as const
+
+function SidebarMenuDemo({ active = "Inbox" }: { active?: string }) {
+  return (
+    <SidebarMenu>
+      {NAV.map((item) => (
+        <SidebarMenuItem key={item.name}>
+          <SidebarMenuButton isActive={item.name === active} tooltip={item.name}>
+            <Icon name={item.icon} />
+            <span>{item.name}</span>
+          </SidebarMenuButton>
+          {"badge" in item && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
+        </SidebarMenuItem>
+      ))}
+      <SidebarMenuItem>
+        <SidebarMenuButton>
+          <Icon name="chevron_right" />
+          <span>Projects</span>
+        </SidebarMenuButton>
+        <SidebarMenuAction showOnHover aria-label="Project options"><Icon name="unfold_more" /></SidebarMenuAction>
+        <SidebarMenuSub>
+          <SidebarMenuSubItem><SidebarMenuSubButton href="#spring" isActive>Spring launch</SidebarMenuSubButton></SidebarMenuSubItem>
+          <SidebarMenuSubItem><SidebarMenuSubButton href="#returns">Returns digest</SidebarMenuSubButton></SidebarMenuSubItem>
+        </SidebarMenuSub>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  )
+}
+
+// The rail in place, for the gallery: no collapse, no fixed position, no shortcut.
+function SidebarDemo() {
+  return (
+    <SidebarProvider keyboardShortcut={null} mobileBreakpoint={null} cookieName={null}
+      className="min-h-0 w-full max-w-xl overflow-hidden rounded-2xl border border-border">
+      <Sidebar collapsible="none" className="h-80">
+        <SidebarHeader><SidebarInput aria-label="Search the rail" placeholder="Search" /></SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+            <SidebarGroupAction aria-label="Add a page"><Icon name="unfold_more" /></SidebarGroupAction>
+            <SidebarGroupContent><SidebarMenuDemo /></SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <div className="flex flex-1 flex-col gap-2 bg-card p-4">
+        <p className="font-semibold">Inbox</p>
+        <SidebarMenu><SidebarMenuItem><SidebarMenuSkeleton showIcon /></SidebarMenuItem></SidebarMenu>
+      </div>
+    </SidebarProvider>
+  )
+}
+
+function ShortcutHint() {
+  const { keyboardShortcut } = useSidebar()
+  if (!keyboardShortcut) return null
+  return <KbdGroup><Kbd>⌘</Kbd><Kbd>{keyboardShortcut.toUpperCase()}</Kbd></KbdGroup>
+}
+
+// A full app layout: the inset variant collapses to icons on desktop and opens as a Sheet below 768px.
+function SidebarPage() {
+  return (
+    <SidebarProvider>
+      <Sidebar variant="inset" collapsible="icon">
+        <SidebarHeader>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton size="lg">
+                <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground">UB</span>
+                <span>Useful Build</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+            <SidebarGroupContent><SidebarMenuDemo /></SidebarGroupContent>
+          </SidebarGroup>
+          <SidebarSeparator />
+          <SidebarGroup>
+            <SidebarGroupLabel>Loading</SidebarGroupLabel>
+            <SidebarMenu>
+              <SidebarMenuItem><SidebarMenuSkeleton showIcon /></SidebarMenuItem>
+              <SidebarMenuItem><SidebarMenuSkeleton showIcon width="50%" /></SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton variant="outline">
+                <Avatar size="sm"><AvatarFallback>AL</AvatarFallback></Avatar>
+                <span>Ada Lovelace</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+        <SidebarRail />
+      </Sidebar>
+      <SidebarInset>
+        <header className="flex h-12 items-center gap-2 border-b border-divider px-3">
+          <SidebarTrigger><Icon name="chevron_right" /></SidebarTrigger>
+          <h1 className="text-lg font-semibold">Inbox</h1>
+          <span className="ml-auto"><ShortcutHint /></span>
+        </header>
+        <div className="flex flex-col gap-4 p-4">
+          <Alert>
+            <Icon name="check" />
+            <AlertTitle>All caught up</AlertTitle>
+            <AlertDescription>New items show up here as they arrive.</AlertDescription>
+          </Alert>
+          <TableDemo />
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
+  )
+}
+
 const OPEN: Record<OpenState, () => React.ReactNode> = {
   dialog: () => <DialogDemo open />,
   dropdown: () => <DropdownDemo open />,
@@ -544,6 +877,9 @@ const OPEN: Record<OpenState, () => React.ReactNode> = {
   sheet: () => <SheetDemo open />,
   command: () => <CommandDemo open />,
   "hover-card": () => <HoverCardDemo open />,
+  "alert-dialog": () => <AlertDialogDemo open />,
+  // Rendered outside the page's <main>: SidebarInset is the main landmark.
+  sidebar: () => <SidebarPage />,
 }
 
 function Gallery() {
@@ -642,6 +978,8 @@ function Gallery() {
         <SheetDemo />
         <CommandDemo />
         <HoverCardDemo />
+        <AlertDialogDemo />
+        <AlertDialogSmallDemo />
       </Section>
 
       <Section title="Avatars">
@@ -727,6 +1065,30 @@ function Gallery() {
         <QuestionnaireDemo />
       </Section>
 
+      <Section title="Table">
+        <TableDemo />
+      </Section>
+
+      <Section title="Kbd">
+        <KbdDemo />
+      </Section>
+
+      <Section title="Alert">
+        <AlertDemo />
+      </Section>
+
+      <Section title="Field">
+        <FieldDemo />
+      </Section>
+
+      <Section title="Empty">
+        <EmptyDemo />
+      </Section>
+
+      <Section title="Sidebar">
+        <SidebarDemo />
+      </Section>
+
       <Section title="Roles">
         <span aria-hidden="true" className="size-7 rounded-md bg-brand" />
         <span className="rounded-md bg-brand-tint px-2 py-1 text-sm text-brand-text">Brand</span>
@@ -753,9 +1115,11 @@ export default function KitchenSink() {
   return (
     <TooltipProvider>
       <title>Kitchen sink</title>
-      <main className="min-h-svh bg-background text-foreground">
-        {open ? <div className="p-8">{OPEN[open as OpenState]()}</div> : <Gallery />}
-      </main>
+      {open === "sidebar" ? OPEN.sidebar() : (
+        <main className="min-h-svh bg-background text-foreground">
+          {open ? <div className="p-8">{OPEN[open as OpenState]()}</div> : <Gallery />}
+        </main>
+      )}
     </TooltipProvider>
   )
 }

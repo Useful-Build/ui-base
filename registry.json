@@ -699,6 +699,136 @@
       ]
     },
     {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Table, restyled with the role tokens: hairline rows, a hover and a selected row.",
+      "registryDependencies": [
+        "Useful-Build/ui-base/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Kbd, a key cap for keyboard hints, restyled with the role tokens.",
+      "registryDependencies": [
+        "Useful-Build/ui-base/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Alert, a status box with an icon, title, description and action, restyled with the role tokens: default, destructive and warning.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "Useful-Build/ui-base/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "Alert dialog, a confirm window with Cancel and Action buttons, restyled like Dialog.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "Useful-Build/ui-base/utils",
+        "Useful-Build/ui-base/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Field, form layout (field sets, labels, descriptions, errors and choice cards), restyled with the role tokens.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "Useful-Build/ui-base/utils",
+        "Useful-Build/ui-base/label",
+        "Useful-Build/ui-base/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Empty, an empty state with media, title, description and actions, restyled with the role tokens.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "Useful-Build/ui-base/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Sidebar, an app rail with menus, groups, collapse and an optional mobile Sheet, restyled with the sidebar tokens. The collapse cookie, keyboard shortcut and mobile breakpoint are SidebarProvider props.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "Useful-Build/ui-base/utils",
+        "Useful-Build/ui-base/button",
+        "Useful-Build/ui-base/input",
+        "Useful-Build/ui-base/separator",
+        "Useful-Build/ui-base/sheet",
+        "Useful-Build/ui-base/skeleton",
+        "Useful-Build/ui-base/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tokens",
       "type": "registry:item",
       "title": "ui-base.css (Vite)",
@@ -1002,6 +1132,34 @@
           "type": "registry:ui"
         },
         {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/kbd.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/alert.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/empty.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "registry/scripts/check-tokens.mjs",
           "type": "registry:file",
           "target": "~/scripts/check-tokens.mjs"
@@ -1208,6 +1366,34 @@
           "type": "registry:ui"
         },
         {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/kbd.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/alert.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/empty.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "registry/scripts/check-tokens.mjs",
           "type": "registry:file",
           "target": "~/scripts/check-tokens.mjs"
@@ -1407,6 +1593,34 @@
           "type": "registry:ui"
         },
         {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/kbd.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/alert.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/empty.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
           "path": "registry/scripts/check-tokens.mjs",
           "type": "registry:file",
           "target": "~/scripts/check-tokens.mjs"
@@ -1591,6 +1805,34 @@
         },
         {
           "path": "registry/ui/questionnaire.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/kbd.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/alert.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/empty.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/sidebar.tsx",
           "type": "registry:ui"
         },
         {
