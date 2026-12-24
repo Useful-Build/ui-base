@@ -116,4 +116,4 @@ The repo is public, so the shadcn CLI reads it without credentials. If GitHub's 
 
 ## License
 
-PolyForm Strict 1.0.0, see [LICENSE](LICENSE).
+[MIT](LICENSE). The components are restyled from [shadcn/ui](https://ui.shadcn.com), which is also MIT.
