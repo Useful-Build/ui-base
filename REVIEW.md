@@ -6,7 +6,7 @@ Always read this file from `main`. A mixed PR takes the highest row it touches.
 |---|---|---|
 | Easy | Docs, copy, simple tests, tiny fixes | None: checks pass and the author reads the diff once more |
 | Normal | Everything else | One fresh Sonnet 5.6, medium effort |
-| Tough or sensitive | Very tough changes anywhere, plus `.github/workflows/`; `registry.json` (the files and npm packages every app installs) | One fresh Opus 5.6, medium effort |
+| Tough or sensitive | Very tough changes anywhere, plus `.github/workflows/`; `registry.json` (the files and npm packages every app installs); this file | One fresh Opus 5.6, medium effort |
 
 - **Fresh** means a new context that wrote none of the PR. It may be the same model as the builder.
 - The reviewer looks for real bugs and checks that the PR does what it says. It checks each finding against the code, cites `file:line`, and leaves style alone.
